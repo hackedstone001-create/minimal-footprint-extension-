@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minimal Footprint</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon32.png" alt="" width="28" height="28" />
+          <div class="brand-text">
+            <h1>Minimal Footprint</h1>
+            <p class="subtitle">Zero-injection privacy guard</p>
+          </div>
+        </div>
+
+        <label class="switch" aria-label="Enable Minimal Footprint extension">
+          <input id="master-toggle" type="checkbox" role="switch" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="status-bar" aria-live="polite">
+        <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+        <span id="status-text" class="status-text">Loading status...</span>
+        <span id="status-count" class="status-count"></span>
+      </section>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <section class="panel" aria-labelledby="protections-heading">
+        <div class="panel-header">
+          <h2 id="protections-heading">Privacy Protections</h2>
+        </div>
+        <ul id="features-list" class="feature-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="settings-heading">
+        <div class="panel-header">
+          <h2 id="settings-heading">Settings</h2>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Show Toolbar Badge</span>
+            <span class="setting-desc">Display active protection count on icon.</span>
+          </div>
+          <label class="switch switch-sm" aria-label="Show toolbar badge">
+            <input id="badge-toggle" type="checkbox" role="switch" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-actions">
+          <button id="reset-button" class="btn-secondary" type="button">
+            Reset to Defaults
+          </button>
+          <span id="action-feedback" class="action-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Permissions: <code>privacy</code>, <code>storage</code></span>
+        <span>0 host permissions</span>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
